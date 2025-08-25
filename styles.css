@@ -1,0 +1,147 @@
+:root {
+  --bs-primary: #e98c25;
+  --bs-primary-rgb: 233, 140, 37;
+  --bs-border-radius: 1.5rem;
+}
+
+body {
+  min-height: 100vh;
+  overflow: auto; /* allow scrolling when content grows */
+}
+.row {
+  align-items: stretch; /* make columns match height when possible */
+}
+.sidebar {
+  /* Make the sidebar stick under the navbar and fill the viewport height
+     so it remains full-height and scrollable when main content is long. */
+  position: sticky;
+  top: 108px; /* navbar height */
+  height: calc(100vh - 108px);
+  overflow-y: auto;
+  align-self: flex-start; /* prevent stretching beyond its own height */
+}
+.chart-container {
+  height: 400px;
+  margin-bottom: 1rem;
+}
+
+.brand-logo {
+  height: 80px;
+  width: auto;
+}
+
+.navbar .nav-link {
+  font-size: large;
+}
+
+.navbar .nav-link.active {
+  color: var(--bs-primary);
+  text-decoration: underline;
+  text-underline-offset: 10px;
+  text-decoration-thickness: 3px;
+}
+
+.navbar .nav-link:hover {
+  color: var(--bs-primary);
+}
+
+/* Keep navbar visible while scrolling */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1030; /* above other content */
+  background: white; /* ensure opaque background when overlapping */
+}
+
+/* Compact chip styles for saved configurations */
+.config-chips {
+  display: flex;
+  flex-wrap: wrap; /* allow wrapping to next line */
+  gap: 0.5rem;
+  align-items: center;
+  overflow-x: hidden; /* wrap instead of horizontal scroll */
+  padding: 0.25rem 0;
+}
+.config-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+.config-chip:hover {
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+.custom-tooltip {
+  --bs-tooltip-bg: var(--bs-tertiary-bg);
+  --bs-tooltip-color: black;
+  --bs-tooltip-opacity: 1;
+}
+
+/* right-align the content inside our custom bootstrap tooltips */
+.custom-tooltip .tooltip-inner {
+  text-align: right;
+  padding: 1rem;
+}
+
+/* Tooltip two-column layout for saved-configs */
+.custom-tooltip .tt-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.custom-tooltip .tt-label {
+  text-align: left;
+  opacity: 0.9;
+  margin-right: 0.5rem;
+}
+.custom-tooltip .tt-value {
+  text-align: right;
+  font-weight: 600;
+}
+
+/* Small colored dot used in the saved-configs table before the name */
+.config-color-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 8px;
+  vertical-align: -0px;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06) inset;
+}
+.btn-chip-del {
+  padding: 0 6px;
+  line-height: 1;
+  font-size: 0.9rem;
+  border-radius: 999px;
+  height: 26px;
+  width: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.config-chips::-webkit-scrollbar {
+  height: 8px;
+}
+.config-chips::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 4px;
+}
+
+/* Keep the small toggle button a fixed square so switching icons (+ / −)
+   doesn't change its size. */
+#toggleTableBtn {
+  width: 39px;
+  min-width: 39px;
+  height: 39px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}

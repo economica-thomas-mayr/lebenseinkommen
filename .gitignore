@@ -1,0 +1,68 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Thumbnails
+Thumbs.db
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+
+# Node dependencies & lockfiles (if you ever add Node tooling)
+node_modules/
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# Build / output folders
+dist/
+build/
+out/
+public/
+.cache/
+.parcel-cache/
+.vite/
+.esbuild/
+
+# Coverage
+coverage/
+.nyc_output/
+
+# Editor directories and files
+.vscode/
+.idea/
+*.iml
+*.sublime-workspace
+*.sublime-project
+.history/
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+*.orig
+
+# Environment / secrets
+.env
+.env.local
+.env.*.local
+
+# Python (if present)
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Archives / misc
+*.zip
+*.tar.gz
+
+# Optional: add any local files you don't want committed below
+# e.g. my-secrets.json
+# my-secrets.json

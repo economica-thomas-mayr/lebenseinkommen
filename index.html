@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bootstrap + ECharts Skeleton</title>
+
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+      integrity="sha384-tViUnnbYAV00FLIhhi3v/dWt3Jxw4gZQcNoSCxCIFNJVCx7/D55/wXsrNIRANwdD"
+      crossorigin="anonymous"
+    />
+
+    <!-- ECharts -->
+    <script src="https://cdn.jsdelivr.net/npm/echarts@6.0.0/dist/echarts.min.js"></script>
+
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg border-bottom border-2 border-primary">
+      <div class="container-fluid">
+        <a class="navbar-brand text-primary me-4" href="#">
+          <img
+            src="assets/images/Economica-Institut_Logo_transparent.png.webp"
+            class="brand-logo"
+            alt="logo"
+          />
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav gap-3">
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="#"
+                >Überblick</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#vergleich">Vergleich</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#beispiele">Beispiele</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#bildungswege">Bildungswege</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container-fluid">
+      <div class="row">
+        <!-- Sidebar -->
+        <nav
+          class="col-md-3 col-lg-2 d-md-block bg-light sidebar p-4 border-end"
+        >
+          <h5 class="mb-3">Konfiguration</h5>
+
+          <div class="mb-3">
+            <label for="berufSelect" class="form-label">Beruf</label>
+            <select class="form-select" id="berufSelect">
+              <option value="0" selected>Beamtin</option>
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label for="kindSelect" class="form-label">Kind (mit 20?)</label>
+            <select class="form-select" id="kindSelect">
+              <option value="0" selected>Nein</option>
+              <option value="1">Ja</option>
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label for="karenzSelect" class="form-label"
+              >Karenz (mit 20?)</label
+            >
+            <select class="form-select" id="karenzSelect">
+              <option value="0" selected>Nein</option>
+              <option value="1">Ja</option>
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label for="tzSelect" class="form-label">Teilzeit (20–24)</label>
+            <select class="form-select" id="tzSelect">
+              <option value="0" selected>Nein</option>
+              <option value="1">Ja</option>
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label for="weBiSelect" class="form-label"
+              >Weiterbildung ab 45</label
+            >
+            <select class="form-select" id="weBiSelect">
+              <option value="0" selected>Keine</option>
+              <option value="1">Reisen (1 Jahr 0 €)</option>
+              <option value="2">Weiterbildung (+15% Gehalt)</option>
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label for="tz55Select" class="form-label">Teilzeit ab 55</label>
+            <select class="form-select" id="tz55Select">
+              <option value="0" selected>Nein</option>
+              <option value="1">Ja (50%)</option>
+            </select>
+          </div>
+          <hr />
+          <div class="mb-3">
+            <label for="configName" class="form-label"
+              >Konfigurationsname</label
+            >
+            <input
+              type="text"
+              id="configName"
+              class="form-control"
+              placeholder="z. B. Szenario A"
+            />
+          </div>
+          <div class="d-grid gap-2">
+            <button id="saveConfigBtn" class="btn btn-primary">
+              Speichern
+            </button>
+          </div>
+
+          <!-- saved configurations are shown above the chart -->
+        </nav>
+
+        <!-- Main Content -->
+        <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+          <div class="container mt-5">
+            <div id="savedConfigsBar" class="d-flex align-items-center mb-4">
+              <button
+                id="toggleTableBtn"
+                style="display: none"
+                class="btn btn-outline-secondary me-3"
+                aria-pressed="false"
+              >
+                <i
+                  class="bi bi-plus"
+                  style="font-size: 18px; line-height: 1"
+                ></i>
+              </button>
+              <div id="savedConfigsTop" class="flex-grow-1">
+                <!-- Saved configurations will appear here above the chart -->
+              </div>
+            </div>
+            <div
+              id="savedConfigsTable"
+              class="mt-2 mb-4"
+              style="display: none"
+            ></div>
+            <div class="row row-cols-1 row-cols-md-2 g-4">
+              <div class="col">
+                <div class="card">
+                  <div class="card-body">
+                    <div id="chart" class="chart-container"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="col">
+                <div class="card">
+                  <div class="card-body">
+                    <div id="chart2" class="chart-container"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- ECharts Setup -->
+    <script src="main.js"></script>
+  </body>
+</html>
